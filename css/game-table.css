@@ -1,0 +1,369 @@
+/* =========================================================
+   Classic Cards — game-table.css
+   Chrome shared by every game's table: status line, piles,
+   suit picker, and the round/game end overlays. Individual
+   card look + motion stays in cards.css.
+   ========================================================= */
+
+.table-surface {
+  position: relative;
+  flex: 1;
+  min-height: 460px;
+  overflow: hidden;
+  display: block; /* overrides .game-table's row-flex so normal-flow chrome stacks */
+}
+
+.table-status {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  background: rgba(0,0,0,0.25);
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.pile-label {
+  position: absolute;
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.65);
+  text-align: center;
+  width: 64px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.suit-badge {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  z-index: 6;
+}
+
+.suit-badge--red { color: #C81E2C; }
+.suit-badge--black { color: #141414; }
+
+/* ---------- Suit picker (after playing an 8) ---------- */
+
+.suit-picker {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.suit-picker__panel {
+  background: linear-gradient(180deg, #0f7a42 0%, var(--felt-green-dark) 100%);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.suit-picker__title {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.suit-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xs);
+}
+
+.suit-picker__btn {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--white);
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.suit-picker__btn--red { color: #C81E2C; }
+.suit-picker__btn--black { color: #141414; }
+
+.suit-picker__btn:active {
+  transform: scale(0.94);
+}
+
+/* ---------- Draw prompt ---------- */
+
+.draw-hint {
+  position: absolute;
+  bottom: 27%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.75);
+  z-index: 5;
+  pointer-events: none;
+  text-align: center;
+}
+
+/* ---------- Betting UI (Baccarat, Blackjack, and future betting games) ---------- */
+
+.stats-bar {
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  padding: 6px 0 var(--space-xs);
+}
+
+.bankroll-bar {  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0 var(--space-xs);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.card-zone {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  flex-shrink: 0;
+}
+
+.hand-total-badge {
+  position: absolute;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.85);
+  background: rgba(0,0,0,0.3);
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.hand-name-label {
+  position: absolute;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+
+.bet-spots {
+  display: flex;
+  gap: var(--space-xs);
+  padding: 0 4px;
+}
+
+.bet-spot {
+  flex: 1;
+  border: 2px dashed rgba(255,255,255,0.3);
+  border-radius: var(--radius-md);
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  position: relative;
+}
+
+.bet-spot--armed {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.bet-spot--winner {
+  border-color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.25);
+}
+
+.bet-spot__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.bet-spot__payout {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.55);
+  display: block;
+}
+
+.bet-spot__amount {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  display: block;
+  margin-top: 4px;
+  min-height: 1.3em;
+}
+
+.bet-spot__clear {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.5);
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.chip-tray {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) 0;
+}
+
+.chip-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px dashed rgba(255,255,255,0.6);
+  background: radial-gradient(circle at 35% 30%, #2a8f57, #0B6B3A 70%);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease;
+}
+
+.chip-btn--selected {
+  border-style: solid;
+  border-color: var(--gold-bright);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.35);
+}
+
+.chip-btn:active {
+  transform: scale(0.94);
+}
+
+.table-actions {
+  display: flex;
+  gap: var(--space-xs);
+  padding: 0 4px;
+}
+
+.table-actions .btn {
+  flex: 1;
+}
+
+.bet-spots--single {
+  justify-content: center;
+}
+
+.bet-spots--single .bet-spot {
+  flex: 0 0 180px;
+}
+
+.hand-highlight {
+  position: absolute;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  pointer-events: none;
+  transition: left 0.2s ease, top 0.2s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+}
+
+.table-actions--compact {
+  gap: 6px;
+}
+
+.table-actions--compact .btn {
+  padding: 12px 4px;
+  font-size: 0.82rem;
+}
+
+.table-actions--compact .btn:disabled {
+  opacity: 0.4;
+}
+
+.pot-display {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  padding: 4px 0;
+}
+
+.hand-rank-badge {
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.75);
+  min-height: 1.2em;
+}
+
+.card--discard-marked {
+  box-shadow: 0 0 0 3px #C81E2C, 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.end-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  padding: 20px;
+}
+
+.end-card {
+  background: linear-gradient(180deg, #0f7a42 0%, var(--felt-green-dark) 100%);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  max-width: 340px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.end-card__headline {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin: 0 0 var(--space-md);
+}
+
+.end-card__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--space-md);
+  font-size: 1rem;
+}
+
+.end-card__stats .divider {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin: 8px 0;
+}
+
+.end-card__stats .highlight {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.end-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}

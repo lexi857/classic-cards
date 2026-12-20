@@ -1,0 +1,133 @@
+/* =========================================================
+   Classic Cards — cards.css
+   Physical card look + motion. Game modules attach these
+   classes to real DOM nodes — cards must always move between
+   positions (via transform/transition), never appear/vanish.
+   ========================================================= */
+
+:root {
+  --card-w: 64px;
+  --card-h: 90px;
+  --card-back-blue: #1447A3;
+}
+
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  /* Every move is a transition, never a jump cut. Games set
+     left/top or transform and let this animate the change. */
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+              left 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+              top 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform, left, top;
+}
+
+.card__face,
+.card__back {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ---------- Card front (standard) ---------- */
+
+.card__face {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.15);
+  color: var(--ink);
+  padding: 5px 6px;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.card__face--red { color: #C81E2C; }
+.card__face--black { color: #141414; }
+
+.card__rank {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card__suit-corner {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.card__suit-center {
+  align-self: center;
+  font-size: 26px;
+}
+
+.card__corner--bottom {
+  align-self: flex-end;
+  transform: rotate(180deg);
+}
+
+/* ---------- Card back ---------- */
+
+.card__back {
+  background: var(--card-back-blue);
+  border: 3px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__back img,
+.card__back svg {
+  width: 55%;
+  height: auto;
+  filter: brightness(0) invert(1); /* render logo in white on the back */
+}
+
+/* ---------- Flip ---------- */
+
+.card--flipped .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.card__back { transform: rotateY(0deg); }
+.card__face { transform: rotateY(180deg); }
+
+/* ---------- Compact cards (Solitaire and other many-card-on-screen games) ---------- */
+
+.card--compact .card__rank {
+  font-size: 11px;
+}
+
+.card--compact .card__suit-corner {
+  font-size: 10px;
+}
+
+.card--compact .card__suit-center {
+  font-size: 17px;
+}
+
+.card--selected {
+  box-shadow: 0 0 0 3px var(--gold), 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.pile-slot {
+  position: absolute;
+  border: 2px dashed rgba(255,255,255,0.25);
+  border-radius: 6px;
+  pointer-events: auto;
+}
