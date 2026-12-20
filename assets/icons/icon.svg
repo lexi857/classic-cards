@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Classic Cards icon: four aces on a green table">
+  <rect width="512" height="512" rx="96" fill="#0B6B3A"/>
+  <rect width="512" height="512" rx="96" fill="url(#felt)" opacity="0.15"/>
+  <defs>
+    <radialGradient id="felt" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 4 card slots -->
+  <g>
+    <!-- Ace of Spades -->
+    <g transform="translate(46,166)">
+      <rect width="96" height="140" rx="10" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+      <text x="12" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#141414">A</text>
+      <path transform="translate(30,52) scale(0.09)" fill="#141414" d="M256 0C180 90 40 200 40 340c0 80 60 140 140 140 24 0 46-6 66-16-10 50-30 90-66 116h232c-36-26-56-66-66-116 20 10 42 16 66 16 80 0 140-60 140-140C512 200 372 90 256 0z"/>
+    </g>
+
+    <!-- Ace of Hearts -->
+    <g transform="translate(154,166)">
+      <rect width="96" height="140" rx="10" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+      <text x="12" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#C81E2C">A</text>
+      <path transform="translate(28,54) scale(0.088)" fill="#C81E2C" d="M256 464C64 320 0 224 0 140 0 63 63 0 140 0c52 0 98 27 116 68C274 27 320 0 372 0c77 0 140 63 140 140 0 84-64 180-256 324z"/>
+    </g>
+
+    <!-- Ace of Clubs -->
+    <g transform="translate(262,166)">
+      <rect width="96" height="140" rx="10" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+      <text x="12" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#141414">A</text>
+      <path transform="translate(28,52) scale(0.088)" fill="#141414" d="M256 96c-53 0-96 43-96 96 0 27 11 51 29 69-45 6-79 44-79 91 0 53 43 96 96 96 28 0 53-12 71-31-6 44-24 82-57 107h232c-33-25-51-63-57-107 18 19 43 31 71 31 53 0 96-43 96-96 0-47-34-85-79-91 18-18 29-42 29-69 0-53-43-96-96-96-31 0-58 15-76 37 3-11 4-22 4-33 0-53-43-96-96-96s-96 43-96 96c0 11 1 22 4 33-18-22-45-37-76-37z"/>
+    </g>
+
+    <!-- Ace of Diamonds -->
+    <g transform="translate(370,166)">
+      <rect width="96" height="140" rx="10" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="3"/>
+      <text x="12" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#C81E2C">A</text>
+      <path transform="translate(30,56) scale(0.086)" fill="#C81E2C" d="M256 0 448 256 256 512 64 256z"/>
+    </g>
+  </g>
+</svg>
